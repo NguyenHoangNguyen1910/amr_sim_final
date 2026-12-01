@@ -1,0 +1,17 @@
+**
+!src/
+!src/reeman/
+!src/reeman/docker/
+!src/reeman/docker/noetic.sh
+!src/reeman/docker/noetic-apt.txt
+!src/reeman/gazebo_depth.cpp
+!vendor/
+!vendor/reeman/
+!vendor/reeman/linux-amd64/
+vendor/reeman/linux-amd64/*
+!vendor/reeman/linux-amd64/SHA256SUMS
+!vendor/reeman/linux-amd64/reeman.tar.gz
+!vendor/reeman/linux-amd64/cartographer.tar.gz
+!vendor/reeman/linux-amd64/ros-noetic.tar.gz
+!vendor/reeman/linux-amd64/local-libraries.tar.gz
+!vendor/reeman/linux-amd64/map-default.tar.gz

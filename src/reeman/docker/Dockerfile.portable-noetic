@@ -1,0 +1,20 @@
+FROM ubuntu:20.04@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214
+
+RUN --mount=type=bind,source=src/reeman/docker/noetic-apt.txt,target=/tmp/noetic-apt.txt \
+    apt-get update \
+    && xargs -r apt-get install -y --no-install-recommends < /tmp/noetic-apt.txt \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN --mount=type=bind,source=vendor/reeman/linux-amd64,target=/runtime \
+    cd /runtime \
+    && sha256sum -c SHA256SUMS \
+    && while read -r digest archive; do tar -xzf "$archive" -C / || exit 1; done < SHA256SUMS \
+    && mkdir -p /opt/reeman-portable \
+    && mv /home/reeman/data /opt/reeman-portable/map-seed \
+    && ldconfig
+
+COPY src/reeman/docker/noetic.sh /entrypoint.sh
+COPY src/reeman/gazebo_depth.cpp /gazebo_depth.cpp
+RUN /bin/bash /entrypoint.sh --build-openni /opt/reeman-portable/openni
+
+ENTRYPOINT ["/bin/bash", "/entrypoint.sh"]
