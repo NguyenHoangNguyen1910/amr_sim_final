@@ -1,0 +1,7 @@
+<launch>
+    <node pkg="zyw_ros_imu" type="zyw_ros_imu_node" name="imu" output="screen">
+        <param name="port" value="/dev/ttyS4"/>
+        <param name="baudrate" value="115200"/>
+        <param name="mag_enabled" value="true"/>
+    </node>
+</launch>

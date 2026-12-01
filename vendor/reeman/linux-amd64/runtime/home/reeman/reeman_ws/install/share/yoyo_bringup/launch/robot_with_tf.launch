@@ -1,0 +1,62 @@
+<launch>
+
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [yoyo, burger, waffle, waffle_pi]"/>
+  <arg name="slam" default="robot_2d" doc="model type [robot_2d, robot_2d_imu]"/>
+  
+  <arg name="urdf_file" default="$(find xacro)/xacro '$(find yoyo_description)/urdf/robot.urdf.xacro'"/>
+  <param name="robot_description" command="$(arg urdf_file)"/>
+
+  <arg name="param_file" default="$(eval '$(find yoyo_bringup)/param/ekf_pose.yaml' if slam == 'robot_2d_imu' else '$(find yoyo_bringup)/param/ekf_odom.yaml')" />
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <!-- <param name="publish_frequency" value="200.0"/>
+    <param name="use_tf_static" value="false"/> -->
+  </node>
+
+  <node pkg="nodelet" type="nodelet" name="mobile_base_nodelet_manager" args="manager" output="screen"/>
+  <node pkg="nodelet" type="nodelet" name="mobile_base" args="load yoyo_node/YoYoNodelet mobile_base_nodelet_manager">
+    <rosparam file="$(find yoyo_bringup)/param/driver_params_$(arg model).yaml" command="load"/>
+    <remap from="mobile_base/odom" to="odom"/>
+    <!-- Don't do this - force applications to use a velocity mux for redirection
+      <remap from="mobile_base/commands/velocity" to="cmd_vel"/>
+    -->
+    <remap from="mobile_base/enable" to="enable"/>
+    <remap from="mobile_base/disable" to="disable"/>
+    <remap from="mobile_base/joint_states" to="joint_states"/>
+  </node>
+
+  <node pkg="robot_localization" type="ekf_localization_node" name="ekf_se_odom" clear_params="true">
+    <rosparam command="load" file="$(arg param_file)" />
+    <remap from="odometry/filtered" to="odom"/>
+  </node>
+
+  <node pkg="nodelet" type="nodelet" name="yoyo_safety_controller" args="load yoyo_safety_controller/SafetyControllerNodelet mobile_base_nodelet_manager">
+    <remap from="yoyo_safety_controller/cmd_vel" to="input/safety_controller"/>
+    <remap from="yoyo_safety_controller/events/bumper" to="mobile_base/events/bumper"/>
+    <remap from="yoyo_safety_controller/events/cliff" to="mobile_base/events/cliff"/>
+    <remap from="yoyo_safety_controller/events/pc_cliff" to="robot_api/events/pc_cliff"/>
+    <remap from="yoyo_safety_controller/force_stop" to="mobile_base/commands/force_stop"/>
+    <param name="time_to_extend_bump_cliff_events" value="0.5"/>
+  </node>
+
+  <!-- <node pkg="nodelet" type="nodelet" name="yoyo_vel_smoother" args="load yocs_velocity_smoother/VelocitySmootherNodelet mobile_base_nodelet_manager">
+    <rosparam file="$(find yoyo_bringup)/param/driver_vel_smoother.yaml" command="load"/>
+    <remap from="yoyo_vel_smoother/smooth_cmd_vel" to="input/nav_cmd_vel"/>
+    <remap from="yoyo_vel_smoother/raw_cmd_vel" to="cmd_vel"/>
+    <remap from="yoyo_vel_smoother/odometry" to="odom"/>
+    <remap from="yoyo_vel_smoother/robot_cmd_vel" to="input/nav_cmd_vel"/>
+  </node> -->
+
+  <node pkg="nodelet" type="nodelet" name="yoyo_cmd_vel_mux" args="load yocs_cmd_vel_mux/CmdVelMuxNodelet mobile_base_nodelet_manager">
+    <param name="yaml_cfg_file" value="$(find yoyo_bringup)/param/driver_vel_mux.yaml"/>
+    <remap from="yoyo_cmd_vel_mux/web_cmd_vel" to="input/webapp"/>
+    <remap from="yoyo_cmd_vel_mux/joy_cmd_vel" to="input/joystick"/>
+    <remap from="yoyo_cmd_vel_mux/rem_cmd_vel" to="input/agv_control"/>
+    <remap from="yoyo_cmd_vel_mux/safety_controller" to="input/safety_controller"/>
+    <remap from="yoyo_cmd_vel_mux/auto_docking" to="input/auto_docking"/>
+    <remap from="yoyo_cmd_vel_mux/nav_cmd_vel" to="cmd_vel"/> <!-- input/nav_cmd_vel -->
+    <remap from="yoyo_cmd_vel_mux/key_cmd_vel" to="input/key_cmd_vel"/>
+    <remap from="yoyo_cmd_vel_mux/output_cmd_vel" to="mobile_base/commands/velocity"/>
+  </node>
+
+</launch>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>yoyo_bringup</name>
+  <version>1.2.6</version>
+  <description>
+    roslaunch scripts for starting the yoyo robot
+  </description>
+  <license>Apache 2.0</license>
+  <author email="zzuzhangjincan@163.com">Jcan</author>
+  <maintainer email="zzuzhangjincan@163.com">Jcan</maintainer>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>yoyo_description</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <!-- <exec_depend>realsense_camera</exec_depend> for TurtleBot3 Waffle using Intel RealSense Camera -->
+  <!-- <exec_depend>raspicam_node</exec_depend> for TurtleBot3 Waffle Pi using Raspberry Pi Camera -->
+</package>

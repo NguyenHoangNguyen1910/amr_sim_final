@@ -1,0 +1,45 @@
+<launch>
+  <arg name="multi_robot_name" default=""/>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, ...]"/>
+  <arg name="laser" default="$(env LASER_MODEL)" doc="model type [ltme_1, ltme_2, ...]"/>
+
+  <!-- 其他机器 -->
+  <group if="$(eval model in ['robot1','robot2','robot3','robot4','robot5','robot6','robot7','robot8','robot9','robot15','robot16','robot18'])">
+    <node name="line_extractor" pkg="laser_line_extraction" type="line_extraction_node" output="screen">
+     <rosparam command="load" file="$(find yoyo_bringup)/param/line_extraction_common.yaml" />
+      <param name="~frame_id" value="laser_link" />
+      <param name="~scan_topic" value="scan" />
+      <param name="~radius_thresh" value="0.2" />
+    </node>
+  </group>
+
+  <!-- 铁牛加高 -->
+  <group if="$(eval model in ['robot14','robot17'])">
+    <node name="line_extractor_47" pkg="laser_line_extraction" type="line_extraction_node" output="screen">
+     <rosparam command="load" file="$(find yoyo_bringup)/param/line_extraction_common.yaml" />
+      <param name="~frame_id" value="laser1_link" />
+      <param name="~scan_topic" value="/front_scan" />
+      <param name="~radius_thresh" value="0.2" />
+    </node>
+  </group>
+
+  <!-- 斜对角激光 -->
+  <group if="$(eval model in ['robot10','robot11'])">
+    <node name="line_extractor_01" pkg="laser_line_extraction" type="line_extraction_node" output="screen">
+      <rosparam command="load" file="$(find yoyo_bringup)/param/line_extraction_common.yaml" />
+      <param name="~frame_id" value="laser_link" />
+      <param name="~scan_topic" value="scan" />
+      <param name="~radius_thresh" value="0.5" />
+    </node>
+  </group>
+
+  <!-- 斜对角激光加高 -->
+  <group if="$(eval model in ['robot12','robot13'])">
+    <node name="line_extractor_23" pkg="laser_line_extraction" type="line_extraction_node" output="screen">
+      <rosparam command="load" file="$(find yoyo_bringup)/param/line_extraction_common.yaml" />
+      <param name="~frame_id" value="laser1_link" />
+      <param name="~scan_topic" value="front_scan" />
+      <param name="~radius_thresh" value="0.5" />
+    </node>
+  </group>
+</launch>

@@ -1,0 +1,17 @@
+<package>
+  <name>yoyo_description</name>
+  <version>0.7.6</version>
+  <description>
+    yoyo robot urdf xacro
+  </description>
+  <maintainer email="zzuzhangjincan@163.com">Jcan</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>urdf</build_depend>
+  <build_depend>xacro</build_depend>
+
+  <run_depend>urdf</run_depend>
+  <run_depend>xacro</run_depend>
+</package>

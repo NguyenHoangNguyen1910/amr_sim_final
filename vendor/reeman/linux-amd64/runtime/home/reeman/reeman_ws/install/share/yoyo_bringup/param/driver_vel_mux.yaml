@@ -1,0 +1,43 @@
+# Created on: Oct 29, 2012
+#     Author: jorge
+# Configuration for subscribers to cmd_vel sources. 
+#
+# Individual subscriber configuration:
+#   name:           Source name
+#   topic:          The topic that provides cmd_vel messages
+#   timeout:        Time in seconds without incoming messages to consider this topic inactive
+#   priority:       Priority: an UNIQUE unsigned integer from 0 (lowest) to MAX_INT 
+#   short_desc:     Short description (optional)
+
+subscribers:
+  - name:        "Navigation stack"
+    topic:       "nav_cmd_vel"
+    timeout:     0.5
+    priority:    0
+    short_desc:  "ROS navigation stack controller"
+  - name:        "Remote control"
+    topic:       "rem_cmd_vel"
+    timeout:     0.5
+    priority:    1
+  - name:        "Onboard joystick"
+    topic:       "joy_cmd_vel"
+    timeout:     0.5
+    priority:    2
+  - name:        "Web application"
+    topic:       "web_cmd_vel"
+    timeout:     0.5
+    priority:    3
+  - name:        "Keyboard operation"
+    topic:       "key_cmd_vel"
+    timeout:     0.5
+    priority:    4
+  - name:        "Auto docking"
+    topic:       "auto_docking"
+    timeout:     0.5
+    priority:    14
+  - name:        "Safe reactive controller"
+    topic:       "safety_controller"
+    timeout:     0.5
+    priority:    15
+
+publisher:       "output_cmd_vel"

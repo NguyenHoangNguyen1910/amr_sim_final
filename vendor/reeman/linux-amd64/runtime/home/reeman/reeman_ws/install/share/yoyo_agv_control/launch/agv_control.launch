@@ -1,0 +1,26 @@
+<launch>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+  <arg name="agv" default="$(env AGV_MODEL)" doc="model type [0, 1]"/>
+  
+  <!-- <node name="agv_control_node" pkg="yoyo_agv_control" type="agv_control_node" output="screen">
+    <param name="model" value="$(arg model)" />
+    <param name="agv" value="$(arg agv)" />
+    <param name="filename" value="/home/reeman/data/maps/agvline.yaml"/>
+  </node> -->
+
+  <node name="agv_reader_node" pkg="yoyo_agv_control" type="agv_reader_node" output="screen">
+    <param name="model" value="$(arg model)"/>
+    <param name="agv" value="$(arg agv)"/>
+    <param name="ipd" value="192.168.10.120"/>
+  </node>
+
+  <node name="agv_controller_node" pkg="yoyo_agv_control" type="agv_controller1_node" output="screen">
+    <param name="model" value="$(arg model)"/>
+    <param name="agv" value="$(arg agv)"/>
+    <param name="max_go_odom" value="1.0"/>
+    <param name="obstacle_distance_fb" value="0.25"/>
+    <param name="orientation" value="1"/>
+    <param name="filename" value="/home/reeman/data/maps/agvline.yaml"/>
+  </node>
+  
+</launch>

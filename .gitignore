@@ -5,5 +5,8 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 
-# Locally extracted runtime archives
+# Local copies of the original runtime archives and their extraction folders
+/vendor/reeman/linux-amd64/*.tar.gz
 /vendor/reeman/linux-amd64/*/
+!/vendor/reeman/linux-amd64/runtime/
+!/vendor/reeman/linux-amd64/runtime/**

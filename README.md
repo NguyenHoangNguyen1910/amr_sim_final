@@ -8,14 +8,14 @@ Chạy từ thư mục repo.
 docker compose -f docker-compose.reeman.yml up -d --build --wait
 ```
 
-Mở [dashboard 8020](http://127.0.0.1:8020/). Lần build đầu cần Internet để tải các base Ubuntu, uv, gói APT và các dependency Python trong `uv.lock`. Compose build hai service từ repo. Các gói runtime trong `vendor/reeman/linux-amd64/` đã có sẵn khi checkout. Luồng này không tải `noetic-8020` hoặc `gazebo-8020` của Reeman và không cần file TAR gốc trên máy chạy.
+Mở [dashboard 8020](http://127.0.0.1:8020/). Lần build đầu cần Internet để tải các base Ubuntu, uv, gói APT và các dependency Python trong `uv.lock`. Compose build hai service từ repo. Các file runtime đã chọn nằm trong `vendor/reeman/linux-amd64/runtime/` và có sẵn khi checkout. Luồng này không tải `noetic-8020` hoặc `gazebo-8020` của Reeman và không cần file TAR gốc trên máy chạy.
 
 ## Các thành phần
 
 | Phần | Nguồn |
 |---|---|
 | Mô phỏng Gazebo, bridge và dashboard | `src/reeman/`, `src/sim/` và `Dockerfile`. |
-| Node Reeman, Cartographer, ROS Noetic và thư viện ABI cũ | Các gói runtime trong `vendor/reeman/linux-amd64/`. Dockerfile Noetic xác minh SHA-256 trước khi giải nén để giữ quyền thực thi và symlink trên Linux. |
+| Node Reeman, Cartographer, ROS Noetic và thư viện ABI cũ | Các file riêng lẻ trong `vendor/reeman/linux-amd64/runtime/`. Dockerfile Noetic chỉ cài file có trong `runtime-files.txt`, kiểm tra SHA-256 và đặt lại quyền Linux trước khi chạy. |
 | Driver depth mô phỏng | `src/reeman/gazebo_depth.cpp` được build với header và `libOpenNI2.so` gốc. |
 | Dependency hệ thống Noetic | Ubuntu Focal và danh sách APT trong `src/reeman/docker/noetic-apt.txt`. |
 
@@ -36,12 +36,8 @@ docker compose -f docker-compose.reeman.yml exec -T reeman-noetic bash -c '
 
 Dừng mô phỏng bằng `docker compose -f docker-compose.reeman.yml down`.
 
-## Tạo lại gói runtime từ backup
+## Các file runtime trong repo
 
-Cần Python 3.11+. Lệnh này dành cho việc cập nhật runtime từ bản backup đã có.
+Danh sách `vendor/reeman/linux-amd64/runtime-files.txt` ghi quyền Linux, SHA-256 và đường dẫn của từng file. File được chọn từ bản cài Reeman và Cartographer, ROS Noetic, ba thư viện tương thích ABI và bộ bản đồ mặc định. Các node Reeman dùng binary đã biên dịch nguyên bản từ backup Ubuntu 20.04.6.
 
-```bash
-python src/reeman/docker/vendor_runtime.py ubuntu_root_full-001.tar vendor/reeman/linux-amd64
-```
-
-Nguồn của các binary và bản đồ là `ubuntu_root_full-001.tar` (Ubuntu 20.04.6 và ROS Noetic, Linux amd64). Các cây cài đặt chứa binary Reeman đã biên dịch. Rà soát quyền phân phối binary và dữ liệu bản đồ trước khi công khai repo.
+Khi cập nhật binary hoặc cấu hình, đặt file đúng đường dẫn trong `runtime/` và cập nhật mục tương ứng trong manifest. Sau đó build lại và kiểm tra cả hai chế độ `room` và `map`.

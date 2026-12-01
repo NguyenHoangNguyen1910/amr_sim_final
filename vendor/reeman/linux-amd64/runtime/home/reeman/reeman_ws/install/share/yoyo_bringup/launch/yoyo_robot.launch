@@ -1,0 +1,95 @@
+<launch>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+  <arg name="laser" default="$(env LASER_MODEL)" doc="model type [ltme_1, ltme_2, lti1, lakibeam, bluesea]"/>
+  <arg name="imu" default="$(env IMU_MODEL)" doc="model type [wit901_1, wit901_2, zyw_imu]"/>
+  <arg name="d3cam" default="$(env D3_MODEL)" doc="model type [nouse, mini_1, mini_2, mini_mini_1, dabai_1, mini_dabai_1]"/>
+  <arg name="socket" default="$(env SOCKET_MODEL)" doc="model type [wifi, esp, none]"/>
+  <arg name="agv" default="$(env AGV_MODEL)" doc="model type [0, 1]"/>
+  <arg name="slam" default="robot_2d" doc="model type [robot_2d, robot_2d_imu, robot_2d_double]"/>
+  <arg name="map_file" default="/home/reeman/data/maps/default.yaml"/>
+
+  <!-- sensors -->
+  <include file="$(find yoyo_bringup)/launch/includes/$(arg laser).launch"/>
+
+  <include file="$(find yoyo_bringup)/launch/includes/$(arg imu).launch"/>
+
+  <node name="cam_3d_launcher" pkg="yoyo_bringup" type="3DCam.py" output="screen">
+    <param name="d3cam" value="$(arg d3cam)" />
+  </node>
+
+  <node name="visual_mark_node" pkg="visual_mark" type="visual_mark" output="screen"/>
+
+  <!-- <include file="$(find laser_land_mark)/launch/land_mark.launch">
+    <arg name="model" value="$(arg model)" />
+    <arg name="laser" value="$(arg laser)"/>
+  </include> -->
+
+  <include file="$(find yoyo_bringup)/launch/robot_with_tf.launch">
+    <arg name="model" value="$(arg model)" />
+    <arg name="slam" value="$(arg slam)" />
+  </include>
+
+  <!-- AMCL -->
+  <!-- <include file="$(find yoyo_bringup)/launch/amcl.launch"/> -->
+  
+  <!-- CARTO -->
+  <include file="$(find cartographer_ros)/launch/$(arg slam).launch">
+    <arg name="laser" value="$(arg laser)" />
+  </include>
+
+  <!-- Map server -->
+  <node pkg="map_server" name="map_server" type="map_server" args="$(arg map_file)"/>
+
+  <!--  VIRTUAL LAYER PROCESSOR  -->
+  <node pkg="virtual_layer_processor" type="virtual_layer_processor_node" respawn="false" name="virtual_layer_processor_node" output="screen">
+    <rosparam file="$(find virtual_layer_processor)/cfg/virtual_layer_processor.yaml" />
+  </node>
+
+  <node pkg="yoyo_robot_api" type="set_initial_pose" name="set_initial_pose" output="screen">
+    <param name="laser" value="$(arg laser)" />
+    <param name="slam" value="$(arg slam)" />
+  </node>
+
+  <include file="$(find yoyo_bringup)/launch/includes/move_base.launch">
+    <arg name="model" value="$(arg model)" />
+  </include>
+
+  <!-- api for user -->
+  <include file="$(find yoyo_robot_api)/launch/robot_api.launch">
+    <arg name="model" value="$(arg model)" />
+    <arg name="d3cam" value="$(arg d3cam)" />
+  </include>
+
+  <node name="set_dynamic_client" pkg="yoyo_robot_api" type="set_dynamic_client" output="screen">
+    <param name="model" value="$(arg model)" />
+  </node>
+
+  <node name="yoyo_webapp" pkg="yoyo_webapp" type="web_app" output="screen" />
+
+  <include file="$(find yoyo_nativeapp)/launch/native_app.launch">
+    <arg name="model" value="$(arg model)" />
+  </include>
+
+  <include file="$(find yoyo_agv_control)/launch/agv_control.launch">
+    <arg name="model" value="$(arg model)" />
+    <arg name="agv" value="$(arg agv)"/>
+  </include>
+
+  <include file="$(find yoyo_command_nav)/launch/command_nav.launch">
+    <arg name="model" value="$(arg model)" />
+    <arg name="laser" value="$(arg laser)"/>
+  </include>
+
+  <include file="$(find yocs_waypoint_provider)/launch/provider.launch" />
+
+  <include file="$(find yoyo_path_server)/launch/path_server.launch" />
+
+  <!-- <include file="$(find yoyo_bringup)/launch/includes/socket_$(arg socket).launch">
+    <arg name="socket" value="$(arg socket)"/>
+  </include> -->
+
+  <include file="$(find secondary_serial_manager)/launch/secondary_serial.launch">
+    <arg name="port" value="/dev/ttyS5"/>
+  </include>
+
+</launch>

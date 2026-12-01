@@ -1,0 +1,38 @@
+<launch>
+  <arg name="d3cam" default="$(env D3_MODEL)" doc="model type [mini_1, mini_2, mini_mini_1, dabai_1, mini_dabai_1]"/>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+  <arg name="frequency"     default="5.0"/>
+  <arg name="close_enough"  default="0.2"/>
+  <arg name="nav_move_front_speed" default="0.2"/>
+  <arg name="charge_move_dis" default="0.4"/>
+  
+  <node pkg="yoyo_robot_api" type="yoyo_robot_api" name="yoyo_robot_api" output="screen">
+    <param name="frequency"    value="$(arg frequency)"/>
+    <param name="close_enough" value="$(arg close_enough)"/>
+    <param name="model"    value="$(arg model)"/>
+    <param name="d3cam"    value="$(arg d3cam)"/>
+    <param name="agv_move_dis"    value="-0.7"/>
+    <param name="obstacle_distance"    value="0.25"/>
+    <param name="move_time_out"    value="10"/>
+	<param name="nav_move_front_speed" value="$(arg nav_move_front_speed)"/>
+    <param name="charge_move_dis" value="$(arg charge_move_dis)"/>
+  </node>
+
+  <node pkg="joy" type="joy_node" name="joy_node" output="screen"/>
+  
+  <node pkg="yoyo_robot_api" type="yoyo_joy_web" name="yoyo_joy_web" output="screen" >
+    <param name="vel_th"    value="0.6"/>
+    <param name="vel_x"    value="0.5"/>
+    <param name="obstacle_distance"    value="0.3"/>
+  </node>
+
+  <node pkg="yoyo_robot_api" type="match_map_score" name="match_map_score" respawn="true" output="screen" />
+
+  <node pkg="yoyo_robot_api" type="yoyo_joy_tool" name="yoyo_joy_tool" output="screen" />
+
+  <node pkg="yoyo_robot_api" type="yoyo_pc_cliff" name="yoyo_pc_cliff" output="screen">
+    <rosparam file="$(find yoyo_bringup)/param/pc_cliff_params.yaml" command="load" />
+    <param name="model"    value="$(arg model)"/>
+  </node>
+
+</launch>

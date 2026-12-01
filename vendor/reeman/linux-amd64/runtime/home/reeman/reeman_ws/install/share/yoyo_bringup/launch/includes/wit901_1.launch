@@ -1,0 +1,12 @@
+<!-- <launch>
+  <rosparam command="load" file="$(find witmotion_ros)/config/config.yml" />
+  <node name="witmotion_imu" pkg="witmotion_ros"  type="witmotion_ros_node" output="screen"/>
+</launch> -->
+
+<launch>
+    <node pkg="jy901_imu" type="jy901_imu_node" name="jy901_imu" output="screen">
+        <param name="wit_port" value="/dev/ttyS4"/>
+        <param name="wit_baudrate" value="115200"/>
+        <param name="firmware_dir" value="/home/reeman/data/imu_firmware"/>
+    </node>
+</launch>

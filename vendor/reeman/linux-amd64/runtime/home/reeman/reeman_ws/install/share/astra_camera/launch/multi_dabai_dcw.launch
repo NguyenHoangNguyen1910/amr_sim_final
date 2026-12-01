@@ -1,0 +1,31 @@
+<launch>
+    <!-- unique camera name-->
+    <arg name="camera_name" default="camera"/>
+    <!-- Hardware depth registration -->
+    <arg name="3d_sensor" default="dabai_dw"/>
+    <arg name="3d_sensor1" default="astra"/>
+    <!-- stereo_s_u3, astrapro, astra -->
+    <arg name="camera1_prefix" default="01"/>
+    <arg name="camera2_prefix" default="02"/>
+    <arg name="camera3_prefix" default="03"/>
+    <arg name="camera1_serila_number" default="CH159210009"/>
+    <arg name="camera2_serila_number" default="CH1592100AV"/>
+    <arg name="camera3_serila_number" default="AEAV41300K3"/>
+    <arg name="device_num" default="3"/>
+    <include file="$(find astra_camera)/launch/$(arg 3d_sensor).launch">
+        <arg name="camera_name" value="$(arg camera_name)_$(arg camera1_prefix)"/>
+        <arg name="serial_number" value="$(arg camera1_serila_number)"/>
+        <arg name="device_num" value="$(arg device_num)"/>
+    </include>
+
+    <include file="$(find astra_camera)/launch/$(arg 3d_sensor).launch">
+        <arg name="camera_name" value="$(arg camera_name)_$(arg camera2_prefix)"/>
+        <arg name="serial_number" value="$(arg camera2_serila_number)"/>
+        <arg name="device_num" value="$(arg device_num)"/>
+    </include>
+    <include file="$(find astra_camera)/launch/$(arg 3d_sensor1).launch">
+        <arg name="camera_name" value="$(arg camera_name)_$(arg camera3_prefix)"/>
+        <arg name="serial_number" value="$(arg camera3_serila_number)"/>
+        <arg name="device_num" value="$(arg device_num)"/>
+    </include>
+</launch>

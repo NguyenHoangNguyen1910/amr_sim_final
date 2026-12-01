@@ -1,0 +1,144 @@
+<launch>
+   <node pkg="ltme_node" type="ltme_node" name="ltme_node" output="screen">
+    <param name="device_model" value="LT-R1"/>
+
+    <!-- IP address of LT-R1 -->
+    <param name="device_address" value="192.168.11.88"/>
+
+    <!-- Oob target address -->
+    <!-- <param name="oob_target_address" value="255.255.255.255"/> -->
+
+    <!-- Oob target port -->
+    <!-- <param name="oob_target_port" value="2105"/> -->
+
+    <!-- Frame ID used by the published LaserScan messages -->
+    <param name="frame_id" value="laser_link"/>
+
+    <!-- If this option is enabled, published LaserScan messages will have their X and Z axes inverted. -->
+    <!-- This is mostly useful when the device is mounted upside down, as it effectively undos the inversion created by the mounting, -->
+    <!-- and makes it look like the scans are from a device installed in a normal, upward direction. -->
+    <!-- <param name="invert_frame" value="false"/> -->
+
+    <!-- Start and end angle of published scans -->
+    <!-- As LT-R1 has an FOV of 270 degrees, the minimum allowed value for angle_min is -2.356 (about -3 * pi / 4), and the maximum allowed value for angle_max is 2.356 (about 3 * pi / 4) -->
+    <param name="angle_min" value="-2.1"/>
+    <param name="angle_max" value="2.1"/>
+
+    <!-- Range of angle for which data should be excluded from published scans -->
+    <!-- Leave these two parameters commented out if a full 270 degree FOV is desired -->
+    <!-- <param name="angle_excluded_min" value="-0.785"/> -->
+    <!-- <param name="angle_excluded_max" value="0.785"/> -->
+
+    <!-- Minimum and maximum range value of published scans -->
+    <!-- Defaults to 0.05 and 30 respectively if not specified -->
+    <!-- <param name="range_min" value="0.05"/> -->
+    <!-- <param name="range_max" value="30"/> -->
+
+    <!-- Adjust how data post-processing stage will filter scan artifacts caused by veiling effect -->
+    <!-- Valid range is between 0 and 100 inclusive, larger value leads to more aggressive filtering -->
+    <!-- <param name="shadow_filter_strength" value="50"/> -->
+  </node>
+
+  <node pkg="ltme_node" type="ltme_node" name="ltme_node1" output="screen">
+    <param name="device_model" value="LT-R1"/>
+
+    <!-- IP address of LT-R1 -->
+    <param name="device_address" value="192.168.10.160"/>
+
+    <!-- Oob target address -->
+    <!-- <param name="oob_target_address" value="255.255.255.255"/> -->
+
+    <!-- Oob target port -->
+    <!-- <param name="oob_target_port" value="2105"/> -->
+
+    <!-- Frame ID used by the published LaserScan messages -->
+    <param name="frame_id" value="laser1_link"/>
+
+    <remap from="scan" to="/front_scan"/>
+
+    <!-- If this option is enabled, published LaserScan messages will have their X and Z axes inverted. -->
+    <!-- This is mostly useful when the device is mounted upside down, as it effectively undos the inversion created by the mounting, -->
+    <!-- and makes it look like the scans are from a device installed in a normal, upward direction. -->
+    <!-- <param name="invert_frame" value="false"/> -->
+
+    <!-- Start and end angle of published scans -->
+    <!-- As LT-R1 has an FOV of 270 degrees, the minimum allowed value for angle_min is -2.356 (about -3 * pi / 4), and the maximum allowed value for angle_max is 2.356 (about 3 * pi / 4) -->
+    <param name="angle_min" value="-2.1"/>
+    <param name="angle_max" value="2.1"/>
+
+    <!-- Range of angle for which data should be excluded from published scans -->
+    <!-- Leave these two parameters commented out if a full 270 degree FOV is desired -->
+    <!-- <param name="angle_excluded_min" value="-0.785"/> -->
+    <!-- <param name="angle_excluded_max" value="0.785"/> -->
+
+    <!-- Minimum and maximum range value of published scans -->
+    <!-- Defaults to 0.05 and 30 respectively if not specified -->
+    <!-- <param name="range_min" value="0.05"/> -->
+    <!-- <param name="range_max" value="30"/> -->
+
+    <!-- Adjust how data post-processing stage will filter scan artifacts caused by veiling effect -->
+    <!-- Valid range is between 0 and 100 inclusive, larger value leads to more aggressive filtering -->
+    <!-- <param name="shadow_filter_strength" value="50"/> -->
+  </node>
+
+  <node pkg="ltme_node" type="ltme_node" name="ltme_node2" output="screen">
+    <param name="device_model" value="LT-R1"/>
+
+    <!-- IP address of LT-R1 -->
+    <param name="device_address" value="192.168.10.161"/>
+
+    <!-- Oob target address -->
+    <!-- <param name="oob_target_address" value="255.255.255.255"/> -->
+
+    <!-- Oob target port -->
+    <!-- <param name="oob_target_port" value="2105"/> -->
+
+    <!-- Frame ID used by the published LaserScan messages -->
+    <param name="frame_id" value="laser2_link"/>
+
+    <remap from="scan" to="/back_scan"/>
+
+    <!-- If this option is enabled, published LaserScan messages will have their X and Z axes inverted. -->
+    <!-- This is mostly useful when the device is mounted upside down, as it effectively undos the inversion created by the mounting, -->
+    <!-- and makes it look like the scans are from a device installed in a normal, upward direction. -->
+    <!-- <param name="invert_frame" value="false"/> -->
+
+    <!-- Start and end angle of published scans -->
+    <!-- As LT-R1 has an FOV of 270 degrees, the minimum allowed value for angle_min is -2.356 (about -3 * pi / 4), and the maximum allowed value for angle_max is 2.356 (about 3 * pi / 4) -->
+    <param name="angle_min" value="-2.1"/>
+    <param name="angle_max" value="2.1"/>
+
+    <!-- Range of angle for which data should be excluded from published scans -->
+    <!-- Leave these two parameters commented out if a full 270 degree FOV is desired -->
+    <!-- <param name="angle_excluded_min" value="-0.785"/> -->
+    <!-- <param name="angle_excluded_max" value="0.785"/> -->
+
+    <!-- Minimum and maximum range value of published scans -->
+    <!-- Defaults to 0.05 and 30 respectively if not specified -->
+    <!-- <param name="range_min" value="0.05"/> -->
+    <!-- <param name="range_max" value="30"/> -->
+
+    <!-- Adjust how data post-processing stage will filter scan artifacts caused by veiling effect -->
+    <!-- Valid range is between 0 and 100 inclusive, larger value leads to more aggressive filtering -->
+    <!-- <param name="shadow_filter_strength" value="50"/> -->
+  </node>
+
+  <node pkg="ira_laser_tools" name="laserscan_multi_merger" type="laserscan_multi_merger" output="screen">
+    <param name="destination_frame" value="base_link"/>
+    <param name="cloud_destination_topic" value="/merger_cloud"/>
+    <param name="scan_destination_topic" value="/merger_scan"/>
+    <param name="laserscan_topics" value ="/front_scan /back_scan" /> <!-- LIST OF THE LASER SCAN TOPICS TO SUBSCRIBE -->
+    <param name="angle_min" value="-3.14"/>
+    <param name="angle_max" value="3.14"/>
+    <param name="angle_increment" value="0.003"/>
+    <param name="scan_time" value="0.1"/>
+    <param name="range_min" value="0.1"/>
+    <param name="range_max" value="30.0"/>
+  </node>
+
+  <node pkg="laser_filters" type="scan_to_scan_filter_chain" output="screen" name="front_laser_filter">
+    <remap from="scan" to="merger_scan" />
+    <remap from="scan_filtered" to="scan2" />
+    <rosparam command="load" file="$(find yoyo_bringup)/param/laser_filter.yaml" />
+  </node>
+</launch>

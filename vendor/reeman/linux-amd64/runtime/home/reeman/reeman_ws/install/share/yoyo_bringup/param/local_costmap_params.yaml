@@ -1,0 +1,21 @@
+global_frame: map
+robot_base_frame: base_footprint
+update_frequency: 8.0
+publish_frequency: 2.0
+transform_tolerance: 0.5
+# static_map: false
+rolling_window: true
+width: 6
+height: 6
+origin_x: 0
+origin_y: 0
+resolution: 0.05
+track_unknown_space: false
+  
+plugins:
+  # - {name: local_layer,             type: "costmap_2d::StaticLayer"}
+  - {name: obstacle_layer,          type: "costmap_2d::ObstacleLayer"}
+  - {name: virtual_layer,           type: 'virtual_layer::VirtualLayer'}
+  - {name: camera_layer,            type: "costmap_2d::ObstacleLayer"}
+  # - {name: social_layer,            type: "social_navigation_layers::ProxemicLayer"}
+  - {name: inflation_layer,         type: "costmap_2d::InflationLayer"}

@@ -1,0 +1,12 @@
+<launch>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+  <arg name="device_port"     default="/dev/ttyS1"/>
+  <arg name="device_baud"     default="115200"/>
+  
+  <node pkg="yoyo_nativeapp" type="yoyo_nativeapp" name="yoyo_nativeapp" output="screen">
+    <param name="device_port"    value="$(arg device_port)"/>
+    <param name="device_baud"    value="$(arg device_baud)"/>
+    <param name="model"          value="$(arg model)"/>
+  </node>
+  
+</launch>

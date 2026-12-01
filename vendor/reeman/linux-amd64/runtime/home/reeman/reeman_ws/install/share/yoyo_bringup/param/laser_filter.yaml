@@ -1,0 +1,37 @@
+scan_filter_chain:
+- name: left_front
+  type: laser_filters/LaserScanSectorFilter
+  params:
+    angle_min: 0.48
+    angle_max: 1.509
+    range_min: 0.0
+    range_max: 0.9
+    clear_inside: true
+    invert: false
+- name: left_back
+  type: laser_filters/LaserScanSectorFilter
+  params:
+    angle_min: 1.8326
+    angle_max: 2.8798
+    range_min: 0.0
+    range_max: 0.9
+    clear_inside: true
+    invert: false
+- name: right_front
+  type: laser_filters/LaserScanSectorFilter
+  params:
+    angle_min: -1.509
+    angle_max: -0.48
+    range_min: 0.0
+    range_max: 0.9
+    clear_inside: true
+    invert: false
+- name: right_back
+  type: laser_filters/LaserScanSectorFilter
+  params:
+    angle_min: -2.8798
+    angle_max: -1.8326
+    range_min: 0.0
+    range_max: 0.9
+    clear_inside: true
+    invert: false

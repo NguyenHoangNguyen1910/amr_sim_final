@@ -5,10 +5,10 @@ RUN --mount=type=bind,source=src/reeman/docker/noetic-apt.txt,target=/tmp/noetic
     && xargs -r apt-get install -y --no-install-recommends < /tmp/noetic-apt.txt \
     && rm -rf /var/lib/apt/lists/*
 
-RUN --mount=type=bind,source=vendor/reeman/linux-amd64,target=/runtime \
-    cd /runtime \
-    && sha256sum -c SHA256SUMS \
-    && while read -r digest archive; do tar -xzf "$archive" -C / || exit 1; done < SHA256SUMS \
+RUN --mount=type=bind,source=src/reeman/docker/vendor_runtime.py,target=/tmp/vendor_runtime.py \
+    --mount=type=bind,source=vendor/reeman/linux-amd64/runtime,target=/runtime \
+    --mount=type=bind,source=vendor/reeman/linux-amd64/runtime-files.txt,target=/tmp/runtime-files.txt \
+    python3 /tmp/vendor_runtime.py /runtime / /tmp/runtime-files.txt \
     && mkdir -p /opt/reeman-portable \
     && mv /home/reeman/data /opt/reeman-portable/map-seed \
     && ldconfig

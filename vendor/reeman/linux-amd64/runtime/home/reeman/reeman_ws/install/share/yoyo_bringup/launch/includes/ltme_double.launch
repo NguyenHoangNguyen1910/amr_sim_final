@@ -1,0 +1,97 @@
+<launch>
+  <node pkg="hins_le_driver" type="hins_le_driver" name="hins_le_driver" output="screen" >
+    <param name="laser_ip" type="string" value="192.168.11.88"/>
+    <param name="port" type="int" value="8080"/>
+    <param name="topic_name" type="string" value="scan"/>
+    <param name="frame_name" type="string" value="laser_link"/>
+    <param name="y_direction" type="bool" value="false"/>      <!-- 是否设置雷达的正前方为y轴正方向 false为x轴正方向-->
+    <param name="use_udp" type="bool" value="false"/>
+
+    <!--雷达扫描参数-->
+    <param name="change_param" type="bool" value="true"/>      <!-- 是否改变参数 -->
+    <param name="measure_frequency_kHz" type="string" value="100"/>
+    <param name="spin_frequency_Hz" type="string" value="15"/>
+    <param name="sampling_size_per_position" type="string" value="4"/>
+    <param name="noise_filter_level" type="string" value="2"/>
+    
+    <!--防拖尾过滤参数-->
+    <param name="shadows_filter_level" type="int" value="1"/>
+    
+    <param name="shadows_filter_max_angle" value="175"/>
+    <param name="shadows_filter_min_angle" value="5"/>
+    <param name="shadows_filter_traverse_step" type="int" value="1"/>
+    <param name="shadows_filter_window" type="int" value="5"/>
+    
+    <!--开始/结束角度 (角度值)  将开始角度～结束角度的值设为无效值(start_angle < end_angle)-->                                         
+    <param name="start_angle" value="360.0"/>
+    <param name="end_angle" value="0.0"/>
+
+    <!--避障服务名-->
+    <param name="block_enable" type="bool" value="false"/>   <!--true为开启避障功能  false为关闭避障功能-->
+    <param name="service_name" type="string" value="hins_le_area_data"/>
+
+    <param name="range_min" value="0.10"/>
+    <param name="range_max" value="60.0"/>
+  </node>
+
+  <node pkg="ltme_node" type="ltme_node" name="ltme_node1" output="screen">
+    <param name="device_model" value="LT-R1"/>
+
+    <!-- IP address of LT-R1 -->
+    <param name="device_address" value="192.168.10.160"/>
+
+    <!-- Oob target address -->
+    <!-- <param name="oob_target_address" value="255.255.255.255"/> -->
+
+    <!-- Oob target port -->
+    <!-- <param name="oob_target_port" value="2105"/> -->
+
+    <!-- Frame ID used by the published LaserScan messages -->
+    <param name="frame_id" value="laser1_link"/>
+
+    <remap from="scan" to="scan1"/>
+
+    <!-- If this option is enabled, published LaserScan messages will have their X and Z axes inverted. -->
+    <!-- This is mostly useful when the device is mounted upside down, as it effectively undos the inversion created by the mounting, -->
+    <!-- and makes it look like the scans are from a device installed in a normal, upward direction. -->
+    <!-- <param name="invert_frame" value="false"/> -->
+
+    <!-- Start and end angle of published scans -->
+    <!-- As LT-R1 has an FOV of 270 degrees, the minimum allowed value for angle_min is -2.356 (about -3 * pi / 4), and the maximum allowed value for angle_max is 2.356 (about 3 * pi / 4) -->
+    <param name="angle_min" value="-2.1"/>
+    <param name="angle_max" value="2.1"/>
+
+    <!-- Range of angle for which data should be excluded from published scans -->
+    <!-- Leave these two parameters commented out if a full 270 degree FOV is desired -->
+    <!-- <param name="angle_excluded_min" value="-0.785"/> -->
+    <!-- <param name="angle_excluded_max" value="0.785"/> -->
+
+    <!-- Minimum and maximum range value of published scans -->
+    <!-- Defaults to 0.05 and 30 respectively if not specified -->
+    <!-- <param name="range_min" value="0.05"/> -->
+    <!-- <param name="range_max" value="30"/> -->
+
+    <!-- Adjust how data post-processing stage will filter scan artifacts caused by veiling effect -->
+    <!-- Valid range is between 0 and 100 inclusive, larger value leads to more aggressive filtering -->
+    <!-- <param name="shadow_filter_strength" value="50"/> -->
+  </node>
+
+  <node pkg="ira_laser_tools" name="laserscan_multi_merger" type="laserscan_multi_merger" output="screen">
+    <param name="destination_frame" value="base_link"/>
+    <param name="cloud_destination_topic" value="/merger_cloud"/>
+    <param name="scan_destination_topic" value="/merger_scan"/>
+    <param name="laserscan_topics" value ="/scan /scan1" /> <!-- LIST OF THE LASER SCAN TOPICS TO SUBSCRIBE -->
+    <param name="angle_min" value="-3.14"/>
+    <param name="angle_max" value="3.14"/>
+    <param name="angle_increment" value="0.003"/>
+    <param name="scan_time" value="0.1"/>
+    <param name="range_min" value="0.1"/>
+    <param name="range_max" value="30.0"/>
+  </node>
+
+  <node pkg="laser_filters" type="scan_to_scan_filter_chain" output="screen" name="front_laser_filter">
+    <remap from="scan" to="merger_scan" />
+    <remap from="scan_filtered" to="scan2" />
+    <rosparam command="load" file="$(find yoyo_bringup)/param/laser_filter.yaml" />
+  </node>
+</launch>

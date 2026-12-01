@@ -1,0 +1,7 @@
+<launch>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+  
+  <node pkg="yoyo_path_server" type="path_server" name="path_server" output="screen">
+    <param name="model"          value="$(arg model)"/>
+  </node>
+</launch>

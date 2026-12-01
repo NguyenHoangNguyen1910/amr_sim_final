@@ -1,0 +1,11 @@
+ <launch>
+  <arg name="model" value="$(env YOYO_MODEL)"></arg>
+  <include file="$(find astra_camera)/launch/dabai_max.launch"></include>
+  <include file="$(find pointcloud_to_laserscan)/launch/p2l_3_node.launch"></include>
+  <node type="pcl_filter" pkg="reeman_pcl_filter" name="pcl_filter" args="">
+   <param name="height" value="0.05"></param>
+   <param name="pc_topic" value="/camera/depth/points"></param>
+   <param name="model" value="$(arg model)"></param>
+  </node>
+  <node type="static_transform_publisher" pkg="tf" name="camera_broadcaster" args="0.25 0 0.16 0.0 0 0.0 base_link camera_link 40"></node>
+ </launch>

@@ -1,0 +1,8 @@
+<library path="lib/libyoyo_safety_controller_nodelet">
+  <class name="yoyo_safety_controller/SafetyControllerNodelet" type="kobuki::SafetyControllerNodelet" base_class_type="nodelet::Nodelet">
+    <description>
+      Nodelet for yoyo robot safety controller
+    </description>
+  </class>
+</library>
+

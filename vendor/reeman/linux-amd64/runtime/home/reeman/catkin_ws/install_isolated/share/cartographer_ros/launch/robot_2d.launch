@@ -1,0 +1,18 @@
+<launch>
+  <arg name="laser" default="$(env LASER_MODEL)" doc="model type [ltme_1, ltme_2, lti1, lakibeam, bluesea]"/>
+  <arg name="configuration_basename" default="$(eval 'navigation_2d_70.lua' if laser == 'ltme_double' or laser == 'ltme_double2' else 'navigation_2d.lua')" />
+
+  <node name="cartographer_node" pkg="cartographer_ros"
+      type="cartographer_node" args="
+          -configuration_directory $(find cartographer_ros)/configuration_files
+          -configuration_basename $(arg configuration_basename)
+          -start_trajectory_with_default_topics true"
+          output="screen"
+      >
+    <!-- <remap from="echoes" to="horizontal_laser_2d" /> -->
+  </node>
+
+  <node name="cartographer_occupancy_grid_node" pkg="cartographer_ros"
+      type="cartographer_occupancy_grid_node" args="-resolution 0.05" 
+      output="screen"/>
+</launch>

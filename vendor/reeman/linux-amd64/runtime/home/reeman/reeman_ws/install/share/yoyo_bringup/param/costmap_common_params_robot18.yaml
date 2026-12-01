@@ -1,0 +1,78 @@
+#---(in meters)---
+robot_radius: 0.0
+# 轻骑兵pro
+footprint: [[-0.27, -0.225], [-0.27, 0.225], [0.27, 0.225], [0.27, -0.225]]
+# obstacle_range: 3.0
+# raytrace_range: 4.0
+# map_type: costmap
+always_send_full_costmap: false
+track_unknown_space: true
+
+static_layer:
+  enabled:                true
+  map_topic:              "/map"
+  first_map_only:         false
+  subscribe_to_updates:   false
+  track_unknown_space:    true
+  use_maximum:            false
+  trinary_costmap:        true
+
+local_layer:
+  enabled:                true
+  map_topic:              "/local_map"
+  first_map_only:         false
+  subscribe_to_updates:   false
+  track_unknown_space:    true
+  use_maximum:            false
+  trinary_costmap:        true
+
+virtual_layer:
+  enabled: true  
+  map_frame: map # 代价地图对应的全局固定坐标系
+  base_frame: base_footprint # 机器人对应的局部移动坐标系
+  zone_topics: [/viable_zone] # 虚拟可行区域的topic
+  obstacle_topics: [/virtual_obstacle] # 虚拟障碍物的topic
+  one_zone: true # 是否只允许存在一个可行区域
+  clear_obstacles: true # 在设置新的虚拟障碍物时是否清除旧的虚拟障碍物
+
+social_layer:
+  enabled:               true
+  cutoff:                20.0
+  amplitude:             254
+  covariance:            0.032
+  factor:                15.0
+  keep_time:             0
+
+obstacle_layer:
+  enabled: true
+  max_obstacle_height: 1.5
+  min_obstacle_height: -1.5
+  obstacle_range: 3.0
+  raytrace_range: 4.0
+  track_unknown_space: true
+  combination_method: 1
+
+  observation_sources: laser_scan_sensor
+  laser_scan_sensor: {data_type: LaserScan, topic: scan2, 
+  min_obstacle_height: -1.5, max_obstacle_height: 1.5,
+  marking: true, clearing: true, inf_is_valid: true}
+  
+camera_layer:
+  enabled: true
+  max_obstacle_height: 1.5
+  min_obstacle_height: -1.5
+  obstacle_range: 2.5
+  raytrace_range: 2.8
+  track_unknown_space: true
+  combination_method: 1
+
+  observation_sources: camera_sensor
+  camera_sensor: {data_type: LaserScan, topic: camera/scan, 
+  marking: true, clearing: true, inf_is_valid: true, 
+  min_obstacle_height: -1.5, max_obstacle_height: 1.5, 
+  observation_persistence: 0.0} 
+
+inflation_layer:
+  enabled:              true
+  cost_scaling_factor:  15.0 
+  inflation_radius:     0.4

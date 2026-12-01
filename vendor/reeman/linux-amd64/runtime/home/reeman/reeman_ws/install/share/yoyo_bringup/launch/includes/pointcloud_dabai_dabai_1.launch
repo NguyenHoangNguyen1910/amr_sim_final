@@ -1,0 +1,19 @@
+<launch>
+  <arg name="model" value="$(env YOYO_MODEL)"/>
+  <arg name="pi/5" value="-0.3"/>
+  <arg name="device_1_id" value="CH1T83100B6"/>
+  <arg name="device_2_id" value="CH1T83100A8"/>
+  <include file="$(find astra_camera)/launch/multi_dabai.launch">
+    <arg name="camera1_serila_number" value="$(arg device_1_id)"/>
+    <arg name="camera2_serila_number" value="$(arg device_2_id)"/>
+  </include>
+  <include file="$(find pointcloud_to_laserscan)/launch/p2l_2_node.launch"/>
+  <node type="pcl_merge" pkg="reeman_pcl_filter" name="pcl_merge" args="">
+    <param name="height" value="0.06"/>
+    <param name="pc_topic" value="/camera_01/depth/points"/>
+    <param name="pc1_topic" value="/camera_02/depth/points"/>
+    <param name="model" value="$(arg model)"/>
+  </node>
+  <node type="static_transform_publisher" pkg="tf" name="camera_broadcaster_01" args="0.39 0.12 0.118 0.28 $(arg pi/5) 0 base_link camera_01_link 10" />
+  <node type="static_transform_publisher" pkg="tf" name="camera_broadcaster_02" args="0.4 -0.1 0.118 -0.32 $(arg pi/5) 0 base_link camera_02_link 10" />
+</launch>

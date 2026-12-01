@@ -1,0 +1,18 @@
+<package>
+  <name>yoyo_core</name>
+  <version>0.0.12</version>
+  <description>
+    Non-ROS software for yoyo Robot's mobile research base.
+  </description>
+  <author email="zzuzhangjincan@163.com">Jcan</author>
+  <maintainer email="zzuzhangjincan@163.com">Jcan</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <run_depend>yoyo_driver</run_depend>
+
+  <export>
+    <metapackage/>
+  </export>
+</package>

@@ -1,0 +1,5 @@
+<launch>
+   <arg name="socket" default="$(env SOCKET_MODEL)" doc="model type [wifi, esp, none]"/>
+   <node name="socket_server" pkg="socket_demo" type="server_socket.py" />   
+   <node name="socket_esp" pkg="socket_demo" type="client_esp.py" /> 
+</launch>

@@ -1,0 +1,16 @@
+<launch>
+  <!-- 水平 -->
+  <arg name="model" value="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+	
+  <include file="$(find astra_camera)/launch/astra.launch"/>
+  
+  <include file="$(find pointcloud_to_laserscan)/launch/p2l_1_node.launch"/>
+
+  <node name="pcl_filter" pkg="reeman_pcl_filter" type="pcl_filter" output="screen">
+    <param name="height" value="0.15"/>
+    <param name="pc_topic" value="/camera/depth/points"/>
+    <param name="model" value="$(arg model)" />
+  </node>
+
+  <node pkg="tf" type="static_transform_publisher" name="camera_broadcaster" args="0.3 0 0.268 0 0 0.07 base_link camera_link 10" /> 
+</launch>

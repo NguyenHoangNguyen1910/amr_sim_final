@@ -1,0 +1,28 @@
+<launch>
+  <arg name="model" default="$(env YOYO_MODEL)" doc="model type [robot1, robot2, robot3, robot4]"/>
+  <arg name="laser" default="$(env LASER_MODEL)" doc="model type [ltme_1, ltme_2, lti1, lakibeam]"/>
+  <arg name="robot_length" default="0.0" doc="robot body length in meters; 0 uses built-in model default"/>
+  <arg name="robot_width" default="0.0" doc="robot body width in meters; 0 uses built-in model default"/>
+
+  <node pkg="yoyo_command_nav" type="main_command_nav_node" name="main_command_nav_node" output="screen">
+    <param name="model"    value="$(arg model)"/>
+    <param name="laser"    value="$(arg laser)"/>
+    <param name="robot_length" value="$(arg robot_length)"/>
+    <param name="robot_width" value="$(arg robot_width)"/>
+    <param name="x_delta"    value="0.52"/>
+    <param name="y_delta"    value="0.0"/>
+    <param name="angle_delta"    value="0.0"/>
+    <param name="obs_length"    value="2.0"/>
+    <param name="obs_width"    value="-0.04"/>
+    <param name="obs_sub_topic" value="/scan0"/>
+    <param name="obs_dis_fb" value="0.07"/>
+    <param name="Timeout" value="30.0"/>
+    <param name="positioning_standard" type="string" value="odom"/>
+  </node>
+
+  <include file="$(find laser_line_extraction)/launch/laser_line_extraction.launch">
+    <arg name="model" value="$(arg model)" />
+    <arg name="laser" value="$(arg laser)"/>
+  </include>
+  
+</launch>

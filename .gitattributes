@@ -1,4 +1,4 @@
 *.sh text eol=lf
-vendor/reeman/linux-amd64/*.tar.gz binary
+vendor/reeman/linux-amd64/runtime/** -text
 src/reeman/docker/noetic-apt.txt text eol=lf
-vendor/reeman/linux-amd64/SHA256SUMS text eol=lf
+vendor/reeman/linux-amd64/runtime-files.txt text eol=lf
